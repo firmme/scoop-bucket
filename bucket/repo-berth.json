@@ -1,0 +1,27 @@
+{
+  "version": "0.2.20",
+  "description": "Desktop manager for Git repositories and multiple GitHub accounts.",
+  "homepage": "https://github.com/firmme/repo-berth",
+  "notes": [
+    "Requires Git and the Microsoft Edge WebView2 Runtime.",
+    "WinGet dynamic validation for this archive is still under investigation: https://github.com/microsoft/winget-pkgs/pull/502167. Do not bypass any Windows security warning."
+  ],
+  "architecture": {
+    "64bit": {
+      "url": "https://github.com/firmme/repo-berth/releases/download/v0.2.20/RepoBerth-0.2.20-windows-amd64-update.zip",
+      "hash": "12b1442c8bd8074ebc92a08dcc7a919761d8c110e305559af831a37af964db0a",
+      "bin": [
+        [
+          "RepoBerth.exe",
+          "repo-berth"
+        ]
+      ],
+      "shortcuts": [
+        [
+          "RepoBerth.exe",
+          "Repo Berth"
+        ]
+      ]
+    }
+  }
+}
