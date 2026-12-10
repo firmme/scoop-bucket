@@ -2,10 +2,10 @@
   "homepage": "https://github.com/firmme/G-Terminal",
   "architecture": {
     "64bit": {
-      "hash": "d04dcdfcda48d32d51c76a43e5b59bd946109ce97fade7004c07520b76918690",
-      "url": "https://github.com/firmme/G-Terminal/releases/download/v0.4.18/G-Terminal-0.4.18-windows-x64.zip",
+      "hash": "48e1c0f2cf4a4e6769e0a2e59d38a405305e860c57de3d67161455a4e67c27d4",
+      "url": "https://github.com/firmme/G-Terminal/releases/download/v0.4.19/G-Terminal-0.4.19-windows-x64.zip",
       "bin": "g-terminal.exe",
-      "extract_dir": "G-Terminal-0.4.18-windows-x64",
+      "extract_dir": "G-Terminal-0.4.19-windows-x64",
       "shortcuts": [
         [
           "g-terminal.exe",
@@ -16,5 +16,5 @@
   },
   "description": "Native GPU-accelerated terminal with SSH and serial support.",
   "license": "MIT",
-  "version": "0.4.18"
+  "version": "0.4.19"
 }
