@@ -1,5 +1,5 @@
 {
-  "version": "0.2.25",
+  "version": "0.2.26",
   "description": "Desktop manager for Git repositories and multiple GitHub accounts.",
   "homepage": "https://github.com/firmme/repo-berth",
   "notes": [
@@ -8,8 +8,8 @@
   ],
   "architecture": {
     "64bit": {
-      "url": "https://github.com/firmme/repo-berth/releases/download/v0.2.25/RepoBerth-0.2.25-windows-amd64-update.zip",
-      "hash": "38e05e6dd2609f6ae57094ce9d22066544ba5261fbea7241ebfb8bc3b5a6c544",
+      "url": "https://github.com/firmme/repo-berth/releases/download/v0.2.26/RepoBerth-0.2.26-windows-amd64-update.zip",
+      "hash": "53e1d9dd79a0d59cc63b7a1d3613135d612201f37f6de34272df10cabf6af3b7",
       "bin": [
         [
           "RepoBerth.exe",
