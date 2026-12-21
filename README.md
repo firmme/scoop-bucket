@@ -32,3 +32,11 @@ scoop install firmme/repo-berth
 ~~~
 
 The Start menu shortcut is **Repo Berth**. The command is `repo-berth`.
+
+### GDesk (Windows x64)
+
+~~~powershell
+scoop install firmme/gdesk
+~~~
+
+Scoop installs the app without installing a Windows service. To accept incoming connections, install or update the service in GDesk Diagnostics.

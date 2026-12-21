@@ -1,0 +1,21 @@
+{
+  "version": "0.6.0",
+  "description": "Remote desktop and remote application client.",
+  "homepage": "https://github.com/firmme/gdesk-client",
+  "architecture": {
+    "64bit": {
+      "url": "https://github.com/firmme/gdesk-client/releases/download/v0.6.0/GDesk-Windows-x64.zip",
+      "hash": "9adefce6f8b86160d4d2c089d88b1419ba723dfa93184dbd9002efa028e4b1b8",
+      "bin": "GDesk.exe",
+      "shortcuts": [
+        [
+          "GDesk.exe",
+          "GDesk"
+        ]
+      ]
+    }
+  },
+  "notes": [
+    "To accept incoming connections on Windows, open GDesk Diagnostics and install or update the GDesk service there. Scoop only installs the app."
+  ]
+}
