@@ -1,11 +1,11 @@
 {
-  "version": "0.6.14",
+  "version": "0.6.15",
   "description": "Remote desktop and remote application client.",
   "homepage": "https://github.com/firmme/gdesk-client",
   "architecture": {
     "64bit": {
-      "url": "https://github.com/firmme/gdesk-client/releases/download/v0.6.14/GDesk-Windows-x64.zip",
-      "hash": "678dedf535d7ef603c1896c90edcf61998598b521eb399b1bd175a8ced71d6eb",
+      "url": "https://github.com/firmme/gdesk-client/releases/download/v0.6.15/GDesk-Windows-x64.zip",
+      "hash": "66cdb183a41b5642124bb46971912306e4a997a7553077019e385844a56f8389",
       "bin": "GDesk.exe",
       "shortcuts": [
         [
