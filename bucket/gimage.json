@@ -2,10 +2,10 @@
   "homepage": "https://github.com/firmme/GImage",
   "architecture": {
     "64bit": {
-      "hash": "c0639e219199dd83e14627535fc7b6804e18a9032cc3368957f844d02c00bd87",
-      "url": "https://github.com/firmme/GImage/releases/download/v0.3.30/GImage-0.3.30-win64.zip",
+      "hash": "dd985d0dfdc6748303c85766c07fade401fd676c7fd84517ff0c4634a27598db",
+      "url": "https://github.com/firmme/GImage/releases/download/v0.3.31/GImage-0.3.31-win64.zip",
       "bin": "gimage.exe",
-      "extract_dir": "GImage-0.3.30-win64",
+      "extract_dir": "GImage-0.3.31-win64",
       "shortcuts": [
         [
           "gimage.exe",
@@ -16,5 +16,5 @@
   },
   "description": "Windows image viewer, editor, converter, and batch renamer.",
   "license": "MIT",
-  "version": "0.3.30"
+  "version": "0.3.31"
 }
