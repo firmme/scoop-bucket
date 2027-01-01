@@ -1,0 +1,43 @@
+name: Sync WinGet packages
+on:
+  push:
+    branches: [main]
+    paths: ['bucket/*.json', 'scripts/sync-winget.py', '.github/workflows/winget.yml']
+  workflow_dispatch:
+  schedule:
+    - cron: '37 3 * * *'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: winget-package-sync
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: windows-2025
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Check local tools
+        shell: pwsh
+        run: |
+          python --version
+          winget --version
+          gh --version
+      - name: Validate and submit new stable versions
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ secrets.WINGET_GITHUB_TOKEN || github.token }}
+          WINGET_ENABLED: ${{ secrets.WINGET_GITHUB_TOKEN != '' }}
+        run: |
+          if ($env:WINGET_ENABLED -eq 'true') {
+            python scripts/sync-winget.py --bucket-dir . --submit
+          } else {
+            Write-Warning 'WINGET_GITHUB_TOKEN is not configured; validating without submitting.'
+            python scripts/sync-winget.py --bucket-dir .
+          }
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
