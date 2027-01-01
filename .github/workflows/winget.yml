@@ -36,34 +36,7 @@ jobs:
             for ($i = 0; $i -lt 8; $i++) {
               $lines = @(& winget --version 2>$null)
               foreach ($line in $lines) {
-                if ($line -match '^v?(\d+\.\d+\.\d+(?:\.\d+)?)\s* ($version -lt [version]'1.28.0') {
-            winget upgrade --id Microsoft.AppInstaller --exact --source winget --accept-source-agreements --accept-package-agreements --disable-interactivity
-            $version = Get-WinGetVersion
-            if ($version -lt [version]'1.28.0') {
-              Install-Module Microsoft.WinGet.Client -Repository PSGallery -Scope CurrentUser -Force
-              Repair-WinGetPackageManager -Latest -Force
-              $version = Get-WinGetVersion
-            }
-          }
-          if ($version -lt [version]'1.28.0') { throw 'WinGet 1.28+ is required for current manifest schema' }
-          winget --version
-      - name: Validate and submit new stable versions
-        shell: pwsh
-        env:
-          GH_TOKEN: ${{ secrets.WINGET_GITHUB_TOKEN || github.token }}
-          WINGET_ENABLED: ${{ secrets.WINGET_GITHUB_TOKEN != '' }}
-          VALIDATE_ALL: ${{ inputs.validate_all || false }}
-        run: |
-          if ($env:VALIDATE_ALL -eq 'true') {
-            python scripts/sync-winget.py --bucket-dir . --check-existing
-          } elseif ($env:WINGET_ENABLED -eq 'true') {
-            python scripts/sync-winget.py --bucket-dir . --submit
-          } else {
-            Write-Warning 'WINGET_GITHUB_TOKEN is not configured; validating without submitting.'
-            python scripts/sync-winget.py --bucket-dir .
-          }
-          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
-) {
+                if ($line.Trim() -match '^v?(\d+\.\d+\.\d+(?:\.\d+)?)$') {
                   return [version]$Matches[1]
                 }
               }
