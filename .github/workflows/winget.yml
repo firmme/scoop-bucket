@@ -4,6 +4,11 @@ on:
     branches: [main]
     paths: ['bucket/*.json', 'scripts/sync-winget.py', '.github/workflows/winget.yml']
   workflow_dispatch:
+    inputs:
+      validate_all:
+        description: 'Validate all current Windows release ZIPs without submitting'
+        type: boolean
+        default: false
   schedule:
     - cron: '37 3 * * *'
 
@@ -26,15 +31,29 @@ jobs:
         shell: pwsh
         run: |
           python --version
-          winget --version
           gh --version
+          $version = [version]((winget --version).Trim().TrimStart('v'))
+          if ($version -lt [version]'1.28.0') {
+            winget upgrade --id Microsoft.AppInstaller --exact --source winget --accept-source-agreements --accept-package-agreements --disable-interactivity
+            $version = [version]((winget --version).Trim().TrimStart('v'))
+            if ($version -lt [version]'1.28.0') {
+              Install-Module Microsoft.WinGet.Client -Repository PSGallery -Scope CurrentUser -Force
+              Repair-WinGetPackageManager -Latest -Force
+              $version = [version]((winget --version).Trim().TrimStart('v'))
+            }
+          }
+          if ($version -lt [version]'1.28.0') { throw 'WinGet 1.28+ is required for current manifest schema' }
+          winget --version
       - name: Validate and submit new stable versions
         shell: pwsh
         env:
           GH_TOKEN: ${{ secrets.WINGET_GITHUB_TOKEN || github.token }}
           WINGET_ENABLED: ${{ secrets.WINGET_GITHUB_TOKEN != '' }}
+          VALIDATE_ALL: ${{ inputs.validate_all || false }}
         run: |
-          if ($env:WINGET_ENABLED -eq 'true') {
+          if ($env:VALIDATE_ALL -eq 'true') {
+            python scripts/sync-winget.py --bucket-dir . --check-existing
+          } elseif ($env:WINGET_ENABLED -eq 'true') {
             python scripts/sync-winget.py --bucket-dir . --submit
           } else {
             Write-Warning 'WINGET_GITHUB_TOKEN is not configured; validating without submitting.'
