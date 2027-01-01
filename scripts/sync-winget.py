@@ -166,19 +166,19 @@ def sync(name, args):
     root = f"manifests/f/firmme/{pkg[0]}"
     entries = api(f"repos/{UPSTREAM}/contents/{root}", missing=True)
     initial = entries is None
-    if initial and name != args.initial:
+    if initial and name != args.initial and not args.check_existing:
         print(f"SKIP {pkgid}: first submission pending or not yet merged")
         return
     if entries is not None:
         versions = [version_key(x["name"]) for x in entries if x["type"] == "dir" and re.fullmatch(r"\d+\.\d+\.\d+", x["name"])]
-        if versions and max(versions) >= target:
+        if versions and max(versions) >= target and not args.check_existing:
             print(f"SKIP {pkgid}: upstream is current or newer")
             return
     # Avoid competing submissions, including open first-version PRs or moderator follow-up.
     import urllib.parse
     query = urllib.parse.quote(f'repo:{UPSTREAM} is:pr is:open in:title "{pkgid}"')
     prs = api(f"search/issues?q={query}&per_page=100")
-    if any(pkgid.lower() in p["title"].lower() for p in prs["items"]):
+    if not args.check_existing and any(pkgid.lower() in p["title"].lower() for p in prs["items"]):
         print(f"SKIP {pkgid}: open review exists")
         return
     with tempfile.TemporaryDirectory(prefix="winget-sync-") as td:
@@ -196,7 +196,10 @@ def main():
     parser.add_argument("--initial", choices=PACKAGES, help="Explicitly allow one never-before-listed package")
     parser.add_argument("--bucket-dir", type=Path, help="Read checked-out Scoop manifests; default uses current GitHub files")
     parser.add_argument("--submit", action="store_true", help="Open PRs after validation; default is dry run")
+    parser.add_argument("--check-existing", action="store_true", help="Validate all selected releases even when they are current or pending (dry run only)")
     args = parser.parse_args()
+    if args.check_existing and args.submit:
+        parser.error("--check-existing is dry-run only")
     failed = []
     for name in args.package:
         try:
